@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédiction de Profit - Startups</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <h1>🚀 Prédiction de Profit pour Startups</h1>
+                    <p class="subtitle">Modèle de régression linéaire basé sur les données de 50 startups</p>
+                </div>
+                <div class="user-section" id="userSection">
+                    <div class="user-info">
+                        <span class="user-icon">👤</span>
+                        <span class="user-name" id="userName">Utilisateur</span>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" onclick="handleLogout()">
+                        <span class="logout-icon">🚪</span>
+                        Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-card">
+                <h2>📊 Entrez les données de votre startup</h2>
+
+                <form id="predictionForm">
+                    <div class="input-group">
+                        <label for="rdSpend">
+                            <span class="label-icon">💡</span>
+                            R&D Spend (Dépenses R&D)
+                        </label>
+                        <input type="number" id="rdSpend" name="rdSpend" placeholder="Ex: 165349.20" step="0.01"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="administration">
+                            <span class="label-icon">📋</span>
+                            Administration
+                        </label>
+                        <input type="number" id="administration" name="administration" placeholder="Ex: 136897.80"
+                            step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="marketingSpend">
+                            <span class="label-icon">📈</span>
+                            Marketing Spend (Dépenses Marketing)
+                        </label>
+                        <input type="number" id="marketingSpend" name="marketingSpend" placeholder="Ex: 471784.10"
+                            step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="state">
+                            <span class="label-icon">📍</span>
+                            State (État)
+                        </label>
+                        <select id="state" name="state" required>
+                            <option value="">Sélectionnez un état</option>
+                            <option value="California">California</option>
+                            <option value="Florida">Florida</option>
+                            <option value="New York">New York</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" onclick="predictAllFeatures()">
+                            <span class="btn-icon">🎯</span>
+                            Prédire avec toutes les features
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="predictRDOnly()">
+                            <span class="btn-icon">💡</span>
+                            Prédire avec R&D seulement
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="results-card" id="resultsCard" style="display: none;">
+                <h2>📊 Résultats de la prédiction</h2>
+                <div class="result-content">
+                    <div class="result-item">
+                        <span class="result-label">Modèle utilisé:</span>
+                        <span class="result-value" id="modelType"></span>
+                    </div>
+                    <div class="result-item profit-result">
+                        <span class="result-label">Profit prédit:</span>
+                        <span class="result-value profit-value" id="profitValue"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">R² Score:</span>
+                        <span class="result-value" id="r2Score"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ À propos du modèle</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Modèle complet</h4>
+                    <p>Utilise toutes les features: R&D Spend, Administration, Marketing Spend et State</p>
+                    <p class="highlight">R² = 0.947</p>
+                </div>
+                <div class="info-card">
+                    <h4>Modèle R&D uniquement</h4>
+                    <p>Utilise uniquement R&D Spend comme feature principale</p>
+                    <p class="highlight">R² = 0.947</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

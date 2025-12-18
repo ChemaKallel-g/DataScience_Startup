@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Prédiction de Profit</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🚀 Prédiction de Profit</h1>
+                <p class="auth-subtitle">Système d'authentification sécurisé</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="form-container active">
+                <h2>Se connecter</h2>
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <label for="loginEmail">
+                            <span class="label-icon">📧</span>
+                            Email
+                        </label>
+                        <input type="email" id="loginEmail" name="email" placeholder="votre.email@example.com" required
+                            autocomplete="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginPassword">
+                            <span class="label-icon">🔒</span>
+                            Mot de passe
+                        </label>
+                        <input type="password" id="loginPassword" name="password" placeholder="••••••••" required
+                            autocomplete="current-password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">🔓</span>
+                        Se connecter
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Pas encore de compte ?
+                        <a href="#" onclick="toggleForms(); return false;" class="toggle-link">
+                            S'inscrire
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerForm" class="form-container">
+                <h2>Créer un compte</h2>
+                <form id="registerFormElement">
+                    <div class="input-group">
+                        <label for="registerUsername">
+                            <span class="label-icon">👤</span>
+                            Nom d'utilisateur
+                        </label>
+                        <input type="text" id="registerUsername" name="username" placeholder="johndoe" required
+                            autocomplete="username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerEmail">
+                            <span class="label-icon">📧</span>
+                            Email
+                        </label>
+                        <input type="email" id="registerEmail" name="email" placeholder="votre.email@example.com"
+                            required autocomplete="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPassword">
+                            <span class="label-icon">🔒</span>
+                            Mot de passe
+                        </label>
+                        <input type="password" id="registerPassword" name="password" placeholder="••••••••" required
+                            autocomplete="new-password" minlength="6">
+                        <small class="input-hint">Minimum 6 caractères</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPasswordConfirm">
+                            <span class="label-icon">🔒</span>
+                            Confirmer le mot de passe
+                        </label>
+                        <input type="password" id="registerPasswordConfirm" name="passwordConfirm"
+                            placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">✨</span>
+                        S'inscrire
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Déjà un compte ?
+                        <a href="#" onclick="toggleForms(); return false;" class="toggle-link">
+                            Se connecter
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Error/Success Messages -->
+            <div id="messageContainer" class="message-container" style="display: none;">
+                <div id="messageContent" class="message"></div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Chargement...</p>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            <p>© 2025 Prédiction de Profit - Système sécurisé par JWT</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
